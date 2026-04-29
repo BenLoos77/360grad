@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selbstcheck — Marge. Produkt. Markt. · B77 &amp; Krehl &amp; Partner</title>
+<meta name="description" content="Vorbereitungs-Selbstcheck zum Workshop „Marge. Produkt. Markt." — die Heatmap für den deutschen Mittelstand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #ff4b00;
+    --accent-dim: #cc3c00;
+    --bg: #0a0a0a;
+    --bg-2: #121212;
+    --bg-3: #1a1a1a;
+    --surface: #181818;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.16);
+    --text: #f5f5f5;
+    --text-dim: #b8b8b8;
+    --text-muted: #7a7a7a;
+    --white: #ffffff;
+
+    /* Heat-Stufen — klar differenzierte Reise von Kühl-Neutral → Warm-Anstieg → Akut */
+    --heat-0: #2a3340;   /* egal — kühles Stahlgrau-Blau */
+    --heat-0-text: #8c9aab;
+    --heat-1: #4d6d7a;   /* Beobachtung — gedämpftes Petrol */
+    --heat-1-text: #cfdde3;
+    --heat-2: #b8923d;   /* schwelt — sattes Bernstein/Gold */
+    --heat-2-text: #fff;
+    --heat-3: #d96420;   /* drückt — kräftiges Mandarine */
+    --heat-3-text: #fff;
+    --heat-4: #ff4b00;   /* brennt — voller Akzent */
+    --heat-4-text: #fff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Darker Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    letter-spacing: 0.02em;
+  }
+
+  /* ===================== TOP NAV ===================== */
+  .top {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 32px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 16px;
+    font-family: 'Darker Grotesque', sans-serif;
+    font-weight: 600; font-size: 14px; letter-spacing: 0.02em;
+    color: var(--white);
+  }
+  .brand-divider {
+    width: 1px; height: 16px; background: var(--border-strong);
+  }
+  .brand-mark {
+    color: var(--text-dim); font-weight: 500;
+  }
+  .nav-meta {
+    display: flex; gap: 24px; align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .nav-meta .accent-dot {
+    display: inline-block; width: 6px; height: 6px; background: var(--accent);
+    border-radius: 50%; margin-right: 8px; vertical-align: middle;
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  /* ===================== HERO ===================== */
+  .hero {
+    min-height: 100vh; position: relative;
+    padding: 120px 32px 80px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at top right, rgba(255,75,0,0.15) 0%, transparent 45%),
+      radial-gradient(ellipse at bottom left, rgba(255,75,0,0.08) 0%, transparent 50%),
+      var(--bg);
+    z-index: 0;
+  }
+  .hero-noise {
+    position: absolute; inset: 0; z-index: 1; opacity: 0.035; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .hero-top-bar {
+    position: relative; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 24px; flex-wrap: wrap;
+    padding-bottom: 32px; border-bottom: 1px solid var(--border);
+  }
+  .claim {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .meta {
+    display: flex; gap: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .hero-content {
+    position: relative; z-index: 2; max-width: 1100px; flex: 1;
+    display: flex; flex-direction: column; justify-content: center; padding: 60px 0;
+  }
+  .hero-claim {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 40px;
+  }
+  .hero-headline {
+    font-family: 'Darker Grotesque', sans-serif;
+    font-weight: 600;
+    font-size: clamp(56px, 9vw, 144px);
+    line-height: 0.92; letter-spacing: -0.03em;
+    color: var(--white);
+  }
+  .hero-headline .line { display: block; }
+  .hero-headline .muted { color: var(--text-muted); font-weight: 400; }
+  .hero-headline .accent { color: var(--accent); font-style: italic; font-weight: 500; }
+
+  .hero-footer {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: end;
+    padding-top: 32px; border-top: 1px solid var(--border);
+  }
+  .hero-sub {
+    font-size: 20px; line-height: 1.55;
+    color: var(--text-dim); max-width: 640px;
+  }
+  .hero-sub strong { color: var(--white); font-weight: 500; }
+  .hero-cta-group { display: flex; justify-content: flex-end; gap: 12px; }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 18px 28px; background: var(--accent);
+    color: var(--white); text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 500;
+    transition: all 0.25s;
+    cursor: pointer; border: none;
+  }
+  .hero-cta:hover { background: var(--accent-dim); transform: translateX(4px); }
+
+  /* ===================== SECTIONS ===================== */
+  .section { padding: 100px 32px; position: relative; }
+  .container-wrap { max-width: 1400px; margin: 0 auto; }
+
+  .section-head {
+    display: grid; grid-template-columns: auto 1fr auto;
+    gap: 48px; align-items: end;
+    padding-bottom: 48px; margin-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px; letter-spacing: 0.1em;
+    color: var(--accent); font-weight: 500;
+  }
+  .section-num .total { color: var(--text-muted); }
+  .section-title {
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: clamp(36px, 5.5vw, 80px);
+    font-weight: 500; line-height: 0.95; letter-spacing: -0.025em;
+    color: var(--white);
+  }
+  .section-title em { font-style: italic; color: var(--accent); font-weight: 500; }
+  .section-head-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-muted); line-height: 2;
+    text-align: right;
+  }
+
+  /* ===================== SCALE-LEGEND ===================== */
+  .legend-section {
+    background: var(--bg-2);
+    padding: 60px 32px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .legend-inner {
+    max-width: 1400px; margin: 0 auto;
+  }
+  .legend-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 24px;
+  }
+  .legend-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+  }
+  .legend-item {
+    padding: 0;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    overflow: hidden;
+  }
+  .legend-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+  .legend-swatch {
+    height: 80px;
+    display: flex; align-items: flex-end; justify-content: flex-start;
+    padding: 16px 20px;
+    position: relative;
+  }
+  .legend-item[data-h="0"] .legend-swatch { background: var(--heat-0); }
+  .legend-item[data-h="1"] .legend-swatch { background: var(--heat-1); }
+  .legend-item[data-h="2"] .legend-swatch { background: var(--heat-2); }
+  .legend-item[data-h="3"] .legend-swatch { background: var(--heat-3); }
+  .legend-item[data-h="4"] .legend-swatch { background: var(--heat-4); }
+  .legend-num {
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: 64px; font-weight: 600; line-height: 0.85;
+    letter-spacing: -0.03em;
+  }
+  .legend-item[data-h="0"] .legend-num { color: var(--heat-0-text); }
+  .legend-item[data-h="1"] .legend-num { color: var(--heat-1-text); }
+  .legend-item[data-h="2"] .legend-num { color: var(--heat-2-text); }
+  .legend-item[data-h="3"] .legend-num { color: var(--heat-3-text); }
+  .legend-item[data-h="4"] .legend-num { color: var(--heat-4-text); }
+  .legend-body {
+    padding: 20px 20px 22px;
+  }
+  .legend-name {
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: 22px; font-weight: 500; color: var(--white);
+    margin-bottom: 6px; letter-spacing: -0.01em;
+  }
+  .legend-desc {
+    font-size: 14px; color: var(--text-muted); line-height: 1.4;
+  }
+
+  /* ===================== CLUSTER ===================== */
+  .cluster-section { padding: 100px 32px 60px; }
+
+  .cluster-head {
+    display: grid; grid-template-columns: auto 1fr auto;
+    gap: 48px; align-items: end;
+    padding-bottom: 32px; margin-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cluster-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px; letter-spacing: 0.1em;
+    color: var(--accent); font-weight: 500;
+  }
+  .cluster-title {
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: clamp(36px, 5.5vw, 72px);
+    font-weight: 500; line-height: 0.95; letter-spacing: -0.025em;
+    color: var(--white);
+  }
+  .cluster-title em { font-style: italic; color: var(--accent); }
+  .cluster-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-muted); line-height: 2; text-align: right;
+  }
+
+  .question-list {}
+  .question-row {
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px;
+    padding: 40px 0; border-bottom: 1px solid var(--border);
+    align-items: center;
+  }
+  .question-row:last-child { border-bottom: none; }
+
+  .q-head { }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing: 0.1em;
+    color: var(--accent); font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .q-text {
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: clamp(20px, 2.2vw, 26px);
+    font-weight: 400; line-height: 1.3;
+    color: var(--white); letter-spacing: -0.01em;
+  }
+
+  .scale {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+  }
+  .scale-btn {
+    background: transparent;
+    color: var(--text-dim);
+    border: 1px solid var(--border-strong);
+    padding: 18px 12px; cursor: pointer;
+    font-family: 'Darker Grotesque', sans-serif;
+    text-align: left; transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Hover: Vorschau in der jeweiligen Bewertungs-Farbe */
+  .scale-btn[data-value="0"]:hover {
+    border-color: var(--heat-0); background: var(--heat-0);
+    color: var(--heat-0-text); transform: translateY(-2px);
+  }
+  .scale-btn[data-value="1"]:hover {
+    border-color: var(--heat-1); background: var(--heat-1);
+    color: var(--heat-1-text); transform: translateY(-2px);
+  }
+  .scale-btn[data-value="2"]:hover {
+    border-color: var(--heat-2); background: var(--heat-2);
+    color: var(--heat-2-text); transform: translateY(-2px);
+  }
+  .scale-btn[data-value="3"]:hover {
+    border-color: var(--heat-3); background: var(--heat-3);
+    color: var(--heat-3-text); transform: translateY(-2px);
+  }
+  .scale-btn[data-value="4"]:hover {
+    border-color: var(--heat-4); background: var(--heat-4);
+    color: var(--heat-4-text); transform: translateY(-2px);
+  }
+  /* Selected: Volle Farbe + Glow */
+  .scale-btn.selected[data-value="0"] {
+    background: var(--heat-0); border-color: var(--heat-0); color: var(--heat-0-text);
+    box-shadow: 0 0 0 2px rgba(140,154,171,0.25);
+  }
+  .scale-btn.selected[data-value="1"] {
+    background: var(--heat-1); border-color: var(--heat-1); color: var(--heat-1-text);
+    box-shadow: 0 0 0 2px rgba(77,109,122,0.4);
+  }
+  .scale-btn.selected[data-value="2"] {
+    background: var(--heat-2); border-color: var(--heat-2); color: var(--heat-2-text);
+    box-shadow: 0 0 0 2px rgba(184,146,61,0.4);
+  }
+  .scale-btn.selected[data-value="3"] {
+    background: var(--heat-3); border-color: var(--heat-3); color: var(--heat-3-text);
+    box-shadow: 0 0 0 2px rgba(217,100,32,0.4);
+  }
+  .scale-btn.selected[data-value="4"] {
+    background: var(--heat-4); border-color: var(--heat-4); color: var(--heat-4-text);
+    box-shadow: 0 0 0 2px rgba(255,75,0,0.5);
+  }
+  .scale-num {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.1em; opacity: 0.75;
+    margin-bottom: 8px;
+  }
+  .scale-label {
+    display: block; font-size: 14px; font-weight: 500; line-height: 1.2;
+  }
+
+  /* ===================== ANALYSIS HERO ===================== */
+  .analysis-hero {
+    padding: 160px 32px 80px;
+    position: relative; overflow: hidden;
+    background: var(--bg);
+  }
+  .analysis-hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at top right, rgba(255,75,0,0.2) 0%, transparent 50%),
+      radial-gradient(circle at 20% 80%, rgba(255,75,0,0.08) 0%, transparent 40%);
+    z-index: 0;
+  }
+  .analysis-hero-inner {
+    position: relative; z-index: 1; max-width: 1400px; margin: 0 auto;
+  }
+  .analysis-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 40px;
+    padding-bottom: 24px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  }
+  .analysis-title {
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: clamp(56px, 9vw, 144px);
+    font-weight: 500; line-height: 0.9; letter-spacing: -0.03em;
+    color: var(--white); margin-bottom: 48px;
+  }
+  .analysis-title em { font-style: italic; color: var(--accent); font-weight: 500; }
+  .analysis-title .muted { color: var(--text-muted); font-weight: 400; }
+
+  .analysis-scoreboard {
+    display: grid; grid-template-columns: auto 1fr; gap: 64px;
+    padding: 64px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .score-block { min-width: 320px; }
+  .score-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 16px;
+  }
+  .score-huge {
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: clamp(120px, 20vw, 280px);
+    line-height: 0.85; font-weight: 600;
+    color: var(--white); letter-spacing: -0.05em;
+  }
+  .score-huge .denom { color: var(--text-muted); font-size: 0.32em; font-weight: 400; }
+
+  .maturity-block { display: flex; flex-direction: column; justify-content: center; }
+  .maturity-tag {
+    display: inline-block; align-self: start;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 8px 14px; border: 1px solid var(--accent); color: var(--accent);
+    margin-bottom: 28px;
+  }
+  .maturity-title {
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: clamp(36px, 5vw, 72px);
+    font-weight: 500; line-height: 1; letter-spacing: -0.02em;
+    color: var(--white); margin-bottom: 24px;
+  }
+  .maturity-title em { font-style: italic; color: var(--accent); font-weight: 500; }
+  .maturity-desc {
+    font-size: 22px; line-height: 1.5; color: var(--text-dim); max-width: 720px;
+  }
+
+  /* ===================== CLUSTER-SCORES ===================== */
+  .cluster-scores-section { background: var(--bg-2); }
+
+  .scores-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .score-card {
+    padding: 56px 40px;
+    background: var(--bg-2);
+    position: relative;
+  }
+  .score-card-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 20px;
+  }
+  .score-card-title {
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 500; line-height: 1.05; letter-spacing: -0.02em;
+    color: var(--white); margin-bottom: 4px;
+  }
+  .score-card-title em { font-style: italic; color: var(--accent); }
+  .score-card-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 40px;
+  }
+  .score-card-value {
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: clamp(96px, 14vw, 180px);
+    line-height: 0.85; font-weight: 600;
+    letter-spacing: -0.04em;
+    margin-bottom: 16px;
+  }
+  .score-card-value.empty { color: var(--text-muted); }
+  .score-card-value.s-ruhig { color: var(--text-dim); }
+  .score-card-value.s-aufmerksam { color: #c9a85b; }
+  .score-card-value.s-angespannt { color: #e87a3a; }
+  .score-card-value.s-akut { color: var(--accent); }
+
+  .score-card-bar-wrap {
+    height: 4px; background: var(--border); overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .score-card-bar {
+    height: 100%; background: var(--accent);
+    transition: width 1s cubic-bezier(0.25,0.8,0.25,1);
+  }
+  .score-card-meta {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .score-card-meta .state {
+    color: var(--accent); font-weight: 500;
+  }
+
+  /* ===================== HEATMAP-GRID ===================== */
+  .heatmap-grid-section {}
+
+  .hmg-cluster {
+    margin-bottom: 64px;
+  }
+  .hmg-cluster:last-child { margin-bottom: 0; }
+  .hmg-cluster-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 16px; margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hmg-cluster-title {
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: clamp(24px, 2.8vw, 36px);
+    font-weight: 500; color: var(--white); letter-spacing: -0.01em;
+  }
+  .hmg-cluster-title em { font-style: italic; color: var(--accent); }
+  .hmg-cluster-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .hmg-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 4px;
+  }
+  .hm-cell {
+    padding: 18px 20px;
+    min-height: 88px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    border: 1px solid var(--border);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    cursor: default;
+  }
+  .hm-cell:hover {
+    transform: translateY(-2px);
+    z-index: 2;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  .hm-cell-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 8px;
+  }
+  .hm-cell-text {
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: 15px; line-height: 1.25;
+    font-weight: 500;
+    color: var(--white);
+  }
+  .hm-cell[data-heat="-1"] {
+    background: var(--bg-2);
+    border: 1px dashed var(--border-strong);
+  }
+  .hm-cell[data-heat="-1"] .hm-cell-text { color: var(--text-muted); font-style: italic; }
+  .hm-cell[data-heat="-1"] .hm-cell-value { color: var(--text-muted); }
+  .hm-cell[data-heat="0"] {
+    background: var(--heat-0);
+    border-color: var(--heat-0);
+  }
+  .hm-cell[data-heat="0"] .hm-cell-text { color: var(--heat-0-text); }
+  .hm-cell[data-heat="0"] .hm-cell-value { color: var(--heat-0-text); opacity: 0.7; }
+  .hm-cell[data-heat="1"] {
+    background: var(--heat-1);
+    border-color: var(--heat-1);
+  }
+  .hm-cell[data-heat="1"] .hm-cell-text { color: var(--heat-1-text); }
+  .hm-cell[data-heat="1"] .hm-cell-value { color: var(--heat-1-text); opacity: 0.85; }
+  .hm-cell[data-heat="2"] {
+    background: var(--heat-2);
+    border-color: var(--heat-2);
+  }
+  .hm-cell[data-heat="2"] .hm-cell-text { color: var(--heat-2-text); }
+  .hm-cell[data-heat="2"] .hm-cell-value { color: var(--heat-2-text); opacity: 0.85; }
+  .hm-cell[data-heat="3"] {
+    background: var(--heat-3);
+    border-color: var(--heat-3);
+  }
+  .hm-cell[data-heat="3"] .hm-cell-text { color: var(--heat-3-text); }
+  .hm-cell[data-heat="3"] .hm-cell-value { color: var(--heat-3-text); opacity: 0.85; }
+  .hm-cell[data-heat="4"] {
+    background: var(--heat-4);
+    border-color: var(--heat-4);
+  }
+  .hm-cell[data-heat="4"] .hm-cell-text { color: var(--heat-4-text); font-weight: 600; }
+  .hm-cell[data-heat="4"] .hm-cell-value { color: var(--heat-4-text); opacity: 0.9; }
+
+  /* ===================== TOP-ISSUES ===================== */
+  .top-section {}
+  .top-list {
+    list-style: none;
+  }
+  .top-row {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto auto;
+    gap: 32px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+  }
+  .top-row:last-child { border-bottom: none; }
+  .top-rank {
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 600; color: var(--accent);
+    letter-spacing: -0.04em; line-height: 0.85;
+    min-width: 80px;
+  }
+  .top-heat-dot {
+    width: 16px; height: 16px;
+  }
+  .top-heat-dot[data-h="4"] { background: var(--heat-4); box-shadow: 0 0 0 3px rgba(255,75,0,0.2); }
+  .top-heat-dot[data-h="3"] { background: var(--heat-3); box-shadow: 0 0 0 3px rgba(217,100,32,0.2); }
+  .top-heat-dot[data-h="2"] { background: var(--heat-2); box-shadow: 0 0 0 3px rgba(184,146,61,0.2); }
+  .top-heat-dot[data-h="1"] { background: var(--heat-1); box-shadow: 0 0 0 3px rgba(77,109,122,0.2); }
+  .top-heat-dot[data-h="0"] { background: var(--heat-0); box-shadow: 0 0 0 3px rgba(42,51,64,0.4); }
+  .top-label {
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: clamp(20px, 2.4vw, 28px);
+    font-weight: 500; color: var(--white);
+    letter-spacing: -0.01em; line-height: 1.2;
+  }
+  .top-cluster-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .top-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px; color: var(--accent); letter-spacing: 0.1em;
+    min-width: 32px; text-align: right;
+  }
+  .top-empty {
+    padding: 80px 32px; text-align: center;
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: 22px; font-style: italic;
+    color: var(--text-muted);
+    border: 1px dashed var(--border-strong);
+  }
+  .top-empty::before { content: '" '; color: var(--accent); }
+  .top-empty::after  { content: ' "'; color: var(--accent); }
+
+  /* ===================== RECOMMENDATION ===================== */
+  .recommendation-section {
+    background: var(--accent); color: var(--white);
+    padding: 120px 32px;
+  }
+  .recommendation-inner { max-width: 1400px; margin: 0 auto; }
+  .recommendation-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--white); opacity: 0.75; margin-bottom: 24px;
+  }
+  .recommendation-title {
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: clamp(48px, 7vw, 112px);
+    font-weight: 500; line-height: 0.95; letter-spacing: -0.03em;
+    color: var(--white); margin-bottom: 48px;
+  }
+  .recommendation-title em { font-style: italic; }
+  .recommendation-text {
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: clamp(22px, 2.4vw, 28px);
+    line-height: 1.5; color: var(--white);
+    max-width: 900px;
+    font-weight: 400;
+  }
+  .recommendation-text strong { font-weight: 600; }
+
+  /* ===================== ACTIONS ===================== */
+  .action-buttons {
+    max-width: 1400px; margin: 0 auto;
+    padding: 80px 32px;
+    display: flex; gap: 16px; flex-wrap: wrap;
+    justify-content: center;
+    border-top: 1px solid var(--border);
+  }
+  .nav-btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 22px 36px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer; transition: all 0.25s;
+    border: 1px solid transparent; text-decoration: none;
+  }
+  .nav-btn-ghost {
+    background: transparent; color: var(--text);
+    border-color: var(--border-strong);
+  }
+  .nav-btn-ghost:hover {
+    border-color: var(--text); background: var(--surface);
+  }
+  .nav-btn-primary {
+    background: var(--accent); color: var(--white);
+    border-color: var(--accent);
+  }
+  .nav-btn-primary:hover {
+    background: var(--accent-dim); border-color: var(--accent-dim);
+    transform: translateX(4px);
+  }
+
+  /* ===================== FOOTER ===================== */
+  .site-footer {
+    padding: 60px 32px 40px;
+    background: var(--bg-2);
+    border-top: 1px solid var(--border);
+  }
+  .footer-inner {
+    max-width: 1400px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+    align-items: start;
+  }
+  .footer-brand {
+    font-family: 'Darker Grotesque', sans-serif;
+    font-size: 32px; font-weight: 600;
+    color: var(--white); margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  .footer-brand em { font-style: italic; color: var(--accent); font-weight: 500; }
+  .footer-desc {
+    font-size: 16px; line-height: 1.6; color: var(--text-dim);
+    max-width: 600px;
+  }
+  .footer-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-muted); line-height: 2.2;
+    text-align: right;
+  }
+  .footer-meta .accent { color: var(--accent); }
+
+  /* ===================== PRINT ===================== */
+  @media print {
+    body { background: white; color: black; }
+    .top, .hero, .legend-section, .cluster-section, .recommendation-section,
+    .action-buttons, .no-print { display: none !important; }
+    .analysis-hero, .cluster-scores-section, .heatmap-grid-section, .top-section {
+      background: white !important;
+      page-break-inside: avoid;
+      padding: 24px 0 !important;
+    }
+    .analysis-title, .section-title, .score-card-title, .top-label, .hmg-cluster-title { color: black !important; }
+    .analysis-meta, .section-num, .score-card-num, .top-cluster-tag, .hmg-cluster-meta,
+    .score-card-meta, .top-value, .legend-num { color: #444 !important; }
+    .score-card-value, .score-huge, .top-rank { color: black !important; }
+    .hm-cell { border: 1px solid #888 !important; box-shadow: none !important; transform: none !important; }
+    .hm-cell-text { color: black !important; }
+    .hm-cell[data-heat="3"], .hm-cell[data-heat="4"] { color: white !important; }
+    .hm-cell[data-heat="3"] .hm-cell-text, .hm-cell[data-heat="4"] .hm-cell-text { color: white !important; }
+    .section-head, .cluster-head, .hmg-cluster-head, .analysis-meta { border-color: #888 !important; }
+  }
+
+  /* ===================== MOBILE ===================== */
+  @media (max-width: 900px) {
+    .top { padding: 16px 20px; }
+    .nav-meta { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    .hero-footer { grid-template-columns: 1fr; gap: 32px; }
+    .hero-cta-group { justify-content: flex-start; }
+    .section, .cluster-section, .legend-section { padding: 64px 20px; }
+    .section-head, .cluster-head { grid-template-columns: 1fr; gap: 16px; }
+    .section-head-meta, .cluster-meta { text-align: left; }
+    .question-row { grid-template-columns: 1fr; gap: 24px; padding: 32px 0; }
+    .legend-grid { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .legend-swatch { height: 50px; padding: 8px 10px; }
+    .legend-num { font-size: 28px; }
+    .legend-body { padding: 12px 10px; }
+    .legend-name { font-size: 13px; }
+    .legend-desc { display: none; }
+    .scale { gap: 4px; }
+    .scale-btn { padding: 14px 6px; }
+    .analysis-hero { padding: 100px 20px 60px; }
+    .analysis-scoreboard { grid-template-columns: 1fr; gap: 32px; padding: 40px 0; }
+    .score-block { min-width: auto; }
+    .scores-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+    .footer-meta { text-align: left; }
+    .top-row { grid-template-columns: auto 1fr; gap: 16px; }
+    .top-row .top-cluster-tag, .top-row .top-value { display: none; }
+    .top-row .top-heat-dot { grid-row: 2; grid-column: 2; }
+    .recommendation-section { padding: 80px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Nav -->
+<nav class="top">
+  <div class="brand">
+    <span>B77</span>
+    <span class="brand-divider"></span>
+    <span class="brand-mark">Krehl &amp; Partner</span>
+  </div>
+  <div class="nav-meta mono">
+    <span><span class="accent-dot"></span>Vorbereitung · Selbstcheck</span>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+
+  <div class="hero-top-bar">
+    <div class="claim mono">— Workshop für den produzierenden Mittelstand</div>
+    <div class="meta mono">
+      <span>Marge / Produkt / Markt</span>
+      <span>Vorbereitung · Selbstcheck</span>
+      <span>2026</span>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-claim">— Vorbereitungs-Tool für unseren gemeinsamen Workshop</div>
+    <h1 class="hero-headline">
+      <span class="line muted">Wo brennt es</span>
+      <span class="line"><span class="accent">wirklich</span>?</span>
+    </h1>
+  </div>
+
+  <div class="hero-footer">
+    <p class="hero-sub">
+      30 Themen aus dem Alltag des produzierenden Mittelstands. Bewerten Sie, wie sehr Sie jedes davon gerade beschäftigt — <strong>ehrlich, in fünf bis sieben Minuten</strong>. Am Ende erhalten Sie Ihre Heatmap, die wir am Workshop-Tag gemeinsam besprechen.
+    </p>
+    <div class="hero-cta-group">
+      <button class="hero-cta" onclick="document.getElementById('cluster-1').scrollIntoView({behavior:'smooth'})">
+        Selbstcheck starten →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Skala-Legende -->
+<section class="legend-section">
+  <div class="legend-inner">
+    <div class="legend-label mono">— Bewertungsskala</div>
+    <div class="legend-grid">
+      <div class="legend-item" data-h="0">
+        <div class="legend-swatch"><div class="legend-num">0</div></div>
+        <div class="legend-body">
+          <div class="legend-name">Egal</div>
+          <div class="legend-desc">Aktuell kein Thema bei uns</div>
+        </div>
+      </div>
+      <div class="legend-item" data-h="1">
+        <div class="legend-swatch"><div class="legend-num">1</div></div>
+        <div class="legend-body">
+          <div class="legend-name">Beobachtung</div>
+          <div class="legend-desc">Auf dem Schirm, kein Druck</div>
+        </div>
+      </div>
+      <div class="legend-item" data-h="2">
+        <div class="legend-swatch"><div class="legend-num">2</div></div>
+        <div class="legend-body">
+          <div class="legend-name">Schwelt</div>
+          <div class="legend-desc">Wird vermutlich wachsen</div>
+        </div>
+      </div>
+      <div class="legend-item" data-h="3">
+        <div class="legend-swatch"><div class="legend-num">3</div></div>
+        <div class="legend-body">
+          <div class="legend-name">Drückt</div>
+          <div class="legend-desc">Spürbarer, konkreter Schmerz</div>
+        </div>
+      </div>
+      <div class="legend-item" data-h="4">
+        <div class="legend-swatch"><div class="legend-num">4</div></div>
+        <div class="legend-body">
+          <div class="legend-name">Brennt</div>
+          <div class="legend-desc">Akut — wir müssen handeln</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Cluster werden per JS gerendert -->
+<div id="clusters-container"></div>
+
+<!-- Auswertung -->
+<div id="analysis-container"></div>
+
+<script>
+  // ============= DATEN =============
+  const clusters = [
+    {
+      id: 'marge',
+      number: '01',
+      title: 'Marge & Kosten',
+      subtitle: 'Das Innen-Problem',
+      meta: ['Herstellkosten', 'Material', 'Sourcing', 'Fachkräfte'],
+      items: [
+        { id: 'marge_problem',     label: 'Margenproblem — unsere Marge schmilzt seit Monaten' },
+        { id: 'kostensteig',       label: 'Allgemeine Kostensteigerung läuft schneller als unsere Preise' },
+        { id: 'herstellkosten',    label: 'Herstellkosten unserer Produkte sind zu hoch' },
+        { id: 'materialkosten',    label: 'Materialkosten belasten uns überproportional' },
+        { id: 'beschaffung',       label: 'Beschaffungsengpässe / Lieferkettenrisiken' },
+        { id: 'sourcing_global',   label: 'Wir sind zu stark global abhängig (Risiko)' },
+        { id: 'sourcing_regional', label: 'Wir sind zu regional aufgestellt (zu teuer)' },
+        { id: 'fachkraefte',       label: 'Fachkräftemangel bremst uns operativ aus' }
+      ]
+    },
+    {
+      id: 'produkt',
+      number: '02',
+      title: 'Produkt & Wettbewerb',
+      subtitle: 'Das Substanz-Problem',
+      meta: ['Innovation', 'Technik', 'Portfolio', 'Asien'],
+      items: [
+        { id: 'wettbewerb',        label: 'Allgemeiner Wettbewerbsdruck nimmt zu' },
+        { id: 'asien',             label: 'Asiatischer Wettbewerb holt auf oder überholt uns' },
+        { id: 'innovation',        label: 'Innovationsführerschaft geht uns verloren' },
+        { id: 'technik',           label: 'Technikführerschaft geht uns verloren' },
+        { id: 'innov_fehlt',       label: 'Unseren Produkten fehlt sichtbare Innovation' },
+        { id: 'portfolio_gross',   label: 'Produktportfolio ist zu groß / unübersichtlich' },
+        { id: 'nicht_zeitgemaess', label: 'Einzelne Produkte sind nicht mehr zeitgemäß' },
+        { id: 'wettb_faehig',      label: 'Grundsätzliche Wettbewerbsfähigkeit zweifelhaft' }
+      ]
+    },
+    {
+      id: 'markt',
+      number: '03',
+      title: 'Markt & Vertrieb',
+      subtitle: 'Das Außen-Problem',
+      meta: ['Neukunden', 'Vertrieb', 'Marke', 'CRM', 'Digital'],
+      items: [
+        { id: 'absatz',            label: 'Absatzproblem — wir verkaufen zu wenig' },
+        { id: 'neukunden_anteil',  label: 'Zu wenig Neukundenanteil im Geschäft' },
+        { id: 'neukunden_akq',     label: 'Neukundenakquise funktioniert nicht systematisch' },
+        { id: 'leadgen',           label: 'Leadgenerierung ist schwach oder fehlt ganz' },
+        { id: 'bestand',           label: 'Bestandskundenpflege wird vernachlässigt' },
+        { id: 'reaktiv',           label: 'Vertrieb ist reaktiv statt proaktiv' },
+        { id: 'inaktiv',           label: 'Vertrieb wirkt insgesamt zu wenig aktiv' },
+        { id: 'prozesse',          label: 'Vertriebsprozesse sind nicht klar definiert' },
+        { id: 'crm',               label: 'CRM-System ungenutzt oder schlecht gepflegt' },
+        { id: 'digital',           label: 'Vertriebsdigitalisierung steht noch aus' },
+        { id: 'marke',             label: 'Markenpositionierung ist unscharf' },
+        { id: 'wahrnehmung',       label: 'Markt nimmt uns anders wahr, als wir uns sehen' },
+        { id: 'preis_durchsetz',   label: 'Preisdurchsetzung gegenüber Kunden schwierig' },
+        { id: 'kundennutzen',      label: 'Kundennutzen unserer Produkte unklar kommuniziert' }
+      ]
+    }
+  ];
+
+  const SCALE_LABELS = ['Egal', 'Beobachtung', 'Schwelt', 'Drückt', 'Brennt'];
+
+  let answers = {};
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+  }
+
+  // ============= RENDER CLUSTER (FRAGEN) =============
+  function renderClusters() {
+    const container = document.getElementById('clusters-container');
+    container.innerHTML = clusters.map((cluster, ci) => `
+      <section class="section cluster-section" id="cluster-${ci+1}">
+        <div class="container-wrap">
+          <div class="cluster-head">
+            <div class="cluster-num mono">${cluster.number} <span style="color:var(--text-muted)">/ 03</span></div>
+            <h2 class="cluster-title">${esc(cluster.title.split(' & ')[0])} &amp; <em>${esc(cluster.title.split(' & ')[1] || '')}</em>.</h2>
+            <div class="cluster-meta">
+              ${cluster.subtitle}<br>
+              ${cluster.meta.join('<br>')}
+            </div>
+          </div>
+          <div class="question-list">
+            ${cluster.items.map((item, qi) => `
+              <div class="question-row">
+                <div class="q-head">
+                  <div class="q-num mono">Q ${cluster.number}.${String(qi+1).padStart(2,'0')}</div>
+                  <div class="q-text">${esc(item.label)}</div>
+                </div>
+                <div class="scale" data-item="${item.id}">
+                  ${[0,1,2,3,4].map(v => `
+                    <button class="scale-btn" data-value="${v}" data-item="${item.id}">
+                      <span class="scale-num mono">${v}</span>
+                      <span class="scale-label">${SCALE_LABELS[v]}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </section>
+    `).join('');
+
+    container.addEventListener('click', e => {
+      const btn = e.target.closest('.scale-btn');
+      if (!btn) return;
+      const item = btn.dataset.item;
+      const value = parseInt(btn.dataset.value);
+
+      if (answers[item] === value) {
+        delete answers[item];
+      } else {
+        answers[item] = value;
+      }
+
+      document.querySelectorAll(`.scale-btn[data-item="${item}"]`).forEach(b => {
+        b.classList.toggle('selected', parseInt(b.dataset.value) === answers[item]);
+      });
+
+      renderAnalysis();
+    });
+  }
+
+  // ============= ANALYSIS HELPERS =============
+  function getClusterAnalysis(cluster) {
+    const itemIds = cluster.items.map(i => i.id);
+    const answered = itemIds.filter(id => answers[id] !== undefined);
+    const sum = answered.reduce((a, id) => a + answers[id], 0);
+    const avg = answered.length ? (sum / answered.length) : null;
+    return {
+      cluster, answered: answered.length, total: itemIds.length, avg
+    };
+  }
+
+  function getStateForAvg(avg) {
+    if (avg === null) return { label: '–', class: 'empty', key: 'empty' };
+    if (avg < 1) return { label: 'Ruhig', class: 's-ruhig', key: 'ruhig' };
+    if (avg < 2) return { label: 'Aufmerksam', class: 's-aufmerksam', key: 'aufmerksam' };
+    if (avg < 3) return { label: 'Angespannt', class: 's-angespannt', key: 'angespannt' };
+    return { label: 'Akut', class: 's-akut', key: 'akut' };
+  }
+
+  function getOverallScore() {
+    const all = [];
+    clusters.forEach(c => c.items.forEach(it => {
+      if (answers[it.id] !== undefined) all.push(answers[it.id]);
+    }));
+    if (all.length === 0) return null;
+    // 0..4 → 0..100, gemittelt
+    const avg = all.reduce((a,b)=>a+b,0) / all.length;
+    return { value: (avg / 4) * 100, count: all.length, totalCount: clusters.reduce((a,c)=>a+c.items.length,0) };
+  }
+
+  function getMaturity(score) {
+    if (score === null) return {
+      tag: 'Noch nicht bewertet',
+      label: 'Selbstcheck offen.',
+      desc: 'Sobald Sie Themen bewerten, erscheint hier eine erste Einordnung Ihrer Gesamtlage.'
+    };
+    if (score < 25) return {
+      tag: 'Lage / Stabil',
+      label: 'Stabile Position.',
+      desc: 'Nach Ihrer Selbsteinschätzung ist die Lage insgesamt unter Kontrolle. Der Workshop hilft, blinde Flecken aufzudecken — und die strategische Vorausschau zu schärfen, bevor Probleme entstehen.'
+    };
+    if (score < 45) return {
+      tag: 'Lage / Aufmerksam',
+      label: 'Mehrere Themen schwelen.',
+      desc: 'Es gibt Themen, die Aufmerksamkeit fordern, aber noch keine akute Bedrohung. Im Workshop sortieren wir, welche davon zuerst angegangen werden sollten — bevor sie eskalieren.'
+    };
+    if (score < 65) return {
+      tag: 'Lage / Angespannt',
+      label: 'Mehrere Hebel drücken gleichzeitig.',
+      desc: 'Sie spüren Druck aus mehreren Richtungen. Das ist im Mittelstand gerade die Regel, nicht die Ausnahme. Entscheidend wird die richtige Reihenfolge — genau dafür ist der Workshop konzipiert.'
+    };
+    return {
+      tag: 'Lage / Akut',
+      label: 'Hoher Handlungsdruck.',
+      desc: 'Die Selbsteinschätzung zeigt akuten Handlungsbedarf in mehreren Feldern. Das schafft Klarheit — und macht den Workshop umso wertvoller, weil wir genau diese Hebel sortieren und priorisieren werden.'
+    };
+  }
+
+  function getTopIssues(limit = 7) {
+    const all = [];
+    clusters.forEach(c => {
+      c.items.forEach(it => {
+        if (answers[it.id] !== undefined) {
+          all.push({ ...it, value: answers[it.id], cluster: c.title });
+        }
+      });
+    });
+    all.sort((a, b) => b.value - a.value);
+    return all.slice(0, limit);
+  }
+
+  function getRecommendation(score, topIssues) {
+    if (score === null || topIssues.length === 0) {
+      return `Sobald Sie Ihren Selbstcheck abgeschlossen haben, erscheint hier eine erste <strong>strategische Einordnung</strong> Ihrer Lage — als Diskussionsgrundlage für unseren Workshop-Tag.`;
+    }
+    const top = topIssues[0];
+    const topCluster = top.cluster;
+    if (score >= 65) {
+      return `Mit dem Schwerpunkt «<strong>${esc(top.label)}</strong>» und mehreren weiteren akuten Themen aus dem Bereich <strong>${esc(topCluster)}</strong> liegt der größte Hebel klar vor Ihnen. Im Workshop arbeiten wir an der <strong>richtigen Reihenfolge</strong> — denn die meisten Mittelständler ziehen die richtigen Hebel in der falschen Reihenfolge.`;
+    }
+    if (score >= 45) {
+      return `Ihr stärkster Brennpunkt liegt bei «<strong>${esc(top.label)}</strong>». Gleichzeitig schwelen Themen über mehrere Cluster hinweg. Im Workshop schärfen wir, <strong>welche Hebel kurzfristig wirken</strong> und welche strategischen Weichen jetzt gestellt werden müssen.`;
+    }
+    if (score >= 25) {
+      return `Ihre Lage ist beobachtbar, nicht akut. Das gibt Raum für strategische Arbeit. Im Workshop nutzen wir diesen Vorsprung, um <strong>blinde Flecken aufzudecken</strong> und die Position für die nächsten 3–5 Jahre zu festigen — bevor der Druck steigt.`;
+    }
+    return `Ihre Selbsteinschätzung zeigt eine <strong>insgesamt stabile Lage</strong>. Im Workshop nutzen wir die Ruhe, um an Innovationskraft, Portfolio-Schärfung und der Marktposition für die nächsten Jahre zu arbeiten — der beste Zeitpunkt für strategische Entscheidungen ist immer dann, wenn man nicht muss.`;
+  }
+
+  // ============= RENDER ANALYSIS =============
+  function renderAnalysis() {
+    const overall = getOverallScore();
+    const score = overall ? overall.value : null;
+    const maturity = getMaturity(score);
+    const topIssues = getTopIssues(7);
+    const clusterAnalyses = clusters.map(getClusterAnalysis);
+    const recText = getRecommendation(score, topIssues);
+
+    // Cluster-Score-Karten
+    const scoresHtml = clusterAnalyses.map((a, idx) => {
+      const state = getStateForAvg(a.avg);
+      const valueDisplay = a.avg !== null ? a.avg.toFixed(1) : '–';
+      const barWidth = a.avg !== null ? (a.avg / 4) * 100 : 0;
+      return `
+        <div class="score-card">
+          <div class="score-card-num mono">${String(idx+1).padStart(2,'0')} / 03</div>
+          <div class="score-card-title">${esc(a.cluster.title.split(' & ')[0])} &amp; <em>${esc(a.cluster.title.split(' & ')[1] || '')}</em></div>
+          <div class="score-card-sub mono">— ${esc(a.cluster.subtitle)}</div>
+          <div class="score-card-value ${state.class}">${valueDisplay}</div>
+          <div class="score-card-bar-wrap">
+            <div class="score-card-bar" style="width: ${barWidth}%"></div>
+          </div>
+          <div class="score-card-meta mono">
+            <span>${a.answered}/${a.total} bewertet</span>
+            <span class="state">${state.label}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    // Heatmap-Grid
+    const heatmapHtml = clusters.map(cluster => {
+      const answered = cluster.items.filter(it => answers[it.id] !== undefined).length;
+      return `
+        <div class="hmg-cluster">
+          <div class="hmg-cluster-head">
+            <div class="hmg-cluster-title">${esc(cluster.title.split(' & ')[0])} &amp; <em>${esc(cluster.title.split(' & ')[1] || '')}</em></div>
+            <div class="hmg-cluster-meta">${answered}/${cluster.items.length} bewertet</div>
+          </div>
+          <div class="hmg-grid">
+            ${cluster.items.map(item => {
+              const v = answers[item.id];
+              const heat = v !== undefined ? v : -1;
+              const valueText = v !== undefined ? `${v} · ${SCALE_LABELS[v]}` : 'offen';
+              return `
+                <div class="hm-cell" data-heat="${heat}" title="${esc(item.label)} — ${esc(valueText)}">
+                  <div class="hm-cell-value mono">${esc(valueText)}</div>
+                  <div class="hm-cell-text">${esc(item.label)}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    // Top-Issues
+    const topHtml = topIssues.length === 0
+      ? `<div class="top-empty">Eine ehrliche Diagnose beginnt mit einer ehrlichen Frage.</div>`
+      : `<ol class="top-list">${topIssues.map((it, i) => `
+          <li class="top-row">
+            <span class="top-rank">${String(i+1).padStart(2,'0')}</span>
+            <span class="top-heat-dot" data-h="${it.value}"></span>
+            <span class="top-label">${esc(it.label)}</span>
+            <span class="top-cluster-tag mono">${esc(it.cluster)}</span>
+            <span class="top-value mono">${it.value}/4</span>
+          </li>
+        `).join('')}</ol>`;
+
+    document.getElementById('analysis-container').innerHTML = `
+      <!-- Analysis Hero -->
+      <section class="analysis-hero">
+        <div class="analysis-hero-bg"></div>
+        <div class="analysis-hero-inner">
+          <div class="analysis-meta mono">
+            <span>— Live-Auswertung / Selbstcheck</span>
+            <span>Workshop: Marge. Produkt. Markt.</span>
+          </div>
+          <h1 class="analysis-title">
+            <span class="muted">Ihre</span><br>
+            <em>Heatmap</em>.
+          </h1>
+
+          <div class="analysis-scoreboard">
+            <div class="score-block">
+              <div class="score-label mono">01 — Druckindex</div>
+              <div class="score-huge">${score !== null ? Math.round(score) : '—'}<span class="denom">/100</span></div>
+            </div>
+            <div class="maturity-block">
+              <div class="maturity-tag mono">${esc(maturity.tag)}</div>
+              <h2 class="maturity-title">${esc(maturity.label)}</h2>
+              <p class="maturity-desc">${esc(maturity.desc)}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cluster-Scores -->
+      <section class="section cluster-scores-section">
+        <div class="container-wrap">
+          <div class="section-head">
+            <div class="section-num mono">02 <span class="total">/ 04</span></div>
+            <h2 class="section-title">Die drei <em>Hebel</em>.</h2>
+            <div class="section-head-meta">Marge · Produkt · Markt<br>Skala 0–4<br>Mittelwert je Cluster</div>
+          </div>
+          <div class="scores-grid">${scoresHtml}</div>
+        </div>
+      </section>
+
+      <!-- Heatmap -->
+      <section class="section heatmap-grid-section">
+        <div class="container-wrap">
+          <div class="section-head">
+            <div class="section-num mono">03 <span class="total">/ 04</span></div>
+            <h2 class="section-title">Heatmap <em>im Detail</em>.</h2>
+            <div class="section-head-meta">30 Themen<br>Eingefärbt nach Druck<br>Zum Mitbringen</div>
+          </div>
+          ${heatmapHtml}
+        </div>
+      </section>
+
+      <!-- Top-Brennpunkte -->
+      <section class="section top-section">
+        <div class="container-wrap">
+          <div class="section-head">
+            <div class="section-num mono">04 <span class="total">/ 04</span></div>
+            <h2 class="section-title">Ihre Top-<em>Brennpunkte</em>.</h2>
+            <div class="section-head-meta">Sortiert<br>Nach Dringlichkeit<br>Top 7</div>
+          </div>
+          ${topHtml}
+        </div>
+      </section>
+
+      <!-- Empfehlung -->
+      <section class="recommendation-section">
+        <div class="recommendation-inner">
+          <div class="recommendation-label mono">— Vor dem Workshop</div>
+          <h2 class="recommendation-title">
+            Was wir <em>daraus</em><br>
+            machen.
+          </h2>
+          <p class="recommendation-text">${recText}</p>
+        </div>
+      </section>
+
+      <!-- Actions -->
+      <div class="action-buttons no-print">
+        <button class="nav-btn nav-btn-ghost" data-action="reset">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 3v6h6"/></svg>
+          Selbstcheck zurücksetzen
+        </button>
+        <button class="nav-btn nav-btn-primary" data-action="print">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/></svg>
+          Heatmap drucken / als PDF
+        </button>
+      </div>
+
+      <!-- Footer -->
+      <footer class="site-footer no-print">
+        <div class="footer-inner">
+          <div>
+            <div class="footer-brand">B77  &amp;  <em>Krehl &amp; Partner</em></div>
+            <p class="footer-desc">Ein gemeinsamer Workshop für den deutschen, produzierenden Mittelstand. B77 bringt Strategie, Marke, Vertrieb. Krehl &amp; Partner bringen Wertanalyse, Produkt und Kosten. Beide an einem Tisch — an einem Tag.</p>
+          </div>
+          <div class="footer-meta">
+            <div><span class="accent">●</span> Marge. Produkt. Markt.</div>
+            <div>Vorbereitungs-Selbstcheck</div>
+            <div>www.b77.de  ·  www.krehl.com</div>
+            <div>© 2026  ·  B77 &amp; Krehl &amp; Partner</div>
+          </div>
+        </div>
+      </footer>
+    `;
+
+    attachAnalysisEvents();
+  }
+
+  function attachAnalysisEvents() {
+    document.querySelectorAll('[data-action]').forEach(el => {
+      const action = el.dataset.action;
+      if (action === 'reset') {
+        el.addEventListener('click', () => {
+          if (confirm('Möchten Sie Ihren Selbstcheck wirklich zurücksetzen? Alle Bewertungen gehen verloren.')) {
+            answers = {};
+            document.querySelectorAll('.scale-btn.selected').forEach(b => b.classList.remove('selected'));
+            renderAnalysis();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      } else if (action === 'print') {
+        el.addEventListener('click', () => window.print());
+      }
+    });
+  }
+
+  // ============= INIT =============
+  renderClusters();
+  renderAnalysis();
+</script>
+
+</body>
+</html>
